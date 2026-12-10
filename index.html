@@ -4,129 +4,146 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#07080b">
+<meta name="theme-color" content="#f2eee5" id="tc">
 <title>SNNC VIP Door</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('vip_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
 :root{
-  --bg:#f2eee5;--surface:#fff;--surface2:#f7f4ec;--fill:rgba(87,85,76,.12);--fill2:rgba(87,85,76,.07);
-  --ink:#14151a;--ink2:#4a4942;--mute:#8b8a82;--line:rgba(87,85,76,.2);--line2:rgba(87,85,76,.1);
-  --gold:#a8823c;--gold2:#8c6a28;--gold-soft:rgba(168,130,60,.13);--on-gold:#fff;
-  --ok:#2a7d4f;--ok-soft:rgba(42,125,79,.13);--bad:#c0392b;--bad-soft:rgba(192,57,43,.12);--warn:#a85f00;--warn-soft:rgba(168,95,0,.13);
-  --hero:#07080b;--hero-ink:#f2eee5;
-  --shadow:0 1px 2px rgba(0,0,0,.03),0 10px 30px -16px rgba(40,30,10,.25);
-  --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
-  --m:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --bg:#f2eee5;--paper:#fbf9f4;--ink:#14151a;--ink2:#57554c;--mute:#8b8a82;
+  --line:rgba(20,21,26,.12);--line2:rgba(20,21,26,.07);
+  --gold:#a8823c;--champ:#e4d4ac;--on-champ:#14151a;
+  --btn:#14151a;--on-btn:#f2eee5;
+  --ok:#2f7a4f;--bad:#b23a2c;--warn:#9a6100;
+  --sans:"League Spartan",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --serif:Lora,Georgia,"Times New Roman",serif;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#07080b;--surface:#14151a;--surface2:#1b1c22;--fill:rgba(195,198,206,.14);--fill2:rgba(195,198,206,.08);
-  --ink:#f2eee5;--ink2:#c3c6ce;--mute:#8b90a0;--line:rgba(228,212,172,.16);--line2:rgba(228,212,172,.08);
-  --gold:#e4d4ac;--gold2:#e4d4ac;--gold-soft:rgba(228,212,172,.14);--on-gold:#14151a;
-  --ok:#5fcf8f;--ok-soft:rgba(95,207,143,.14);--bad:#ff7a6b;--bad-soft:rgba(255,122,107,.14);--warn:#f0b35a;--warn-soft:rgba(240,179,90,.14);
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -16px rgba(0,0,0,.6);
-}}
+:root[data-theme=dark]{
+  --bg:#07080b;--paper:#0e1015;--ink:#f2eee5;--ink2:#b9bdc8;--mute:#8b90a0;
+  --line:rgba(228,212,172,.16);--line2:rgba(228,212,172,.08);
+  --gold:#e4d4ac;--champ:#e4d4ac;--on-champ:#07080b;
+  --btn:#e4d4ac;--on-btn:#07080b;
+  --ok:#6fd39a;--bad:#ff8a7a;--warn:#f0b35a;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
 body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hidden{display:none!important}
-
-/* top bar */
-.top{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--hero-ink);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
-.top .row{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
-.logo{font-weight:800;letter-spacing:.08em;font-size:15px}
-.logo span{color:#e4d4ac;font-weight:600;letter-spacing:.14em;font-size:11px;margin-left:8px;text-transform:uppercase}
-.spacer{flex:1}
-.stat{font-size:12px;color:#c3c6ce;display:flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%;background:#8b90a0}
-.dot.on{background:#5fcf8f}.dot.off{background:#ff7a6b}.dot.busy{background:#e4d4ac}
-.iconbtn{background:none;border:1px solid rgba(228,212,172,.25);color:#e4d4ac;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
-
-main{max-width:640px;margin:0 auto;padding:14px 16px 40px}
-.search{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:4;background:var(--bg);padding:10px 0 8px}
-.search input{width:100%;font-size:20px;padding:14px 46px 14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--shadow);outline:none}
-.search input:focus{border-color:var(--gold)}
-.search .clear{position:absolute;right:10px;top:50%;transform:translateY(-35%);border:none;background:var(--fill);width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--ink2)}
-.tabs{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink2)}
-.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.legend{font-size:12px;color:var(--mute);margin:6px 2px 10px;line-height:1.5}
-
-/* cards */
-.card{background:var(--surface);border:1px solid var(--line2);border-radius:16px;padding:14px 14px 12px;margin:10px 0;box-shadow:var(--shadow)}
-.card.in{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset,var(--shadow)}
-.name{font-size:19px;font-weight:700;line-height:1.25}
-.cat{font-size:13px;color:var(--ink2);margin-top:2px}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
-.b{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 10px;line-height:1}
-.b.vip{background:var(--gold);color:var(--on-gold)}
-.b.queue{border:1.5px solid var(--gold);color:var(--gold2);padding:4px 9px}
-.b.ok{background:var(--ok-soft);color:var(--ok)}
-.b.bad{background:var(--bad-soft);color:var(--bad)}
-.b.warn{background:var(--warn-soft);color:var(--warn)}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;color:var(--ink2);margin-top:4px}
-.meta dt{color:var(--mute)}
-.meta dd{word-break:break-word}
-.actions{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.step button{border:none;background:var(--fill2);width:40px;height:44px;font-size:20px;cursor:pointer}
-.step span{min-width:64px;text-align:center;font-size:14px}
-.btn{border:none;border-radius:12px;height:44px;padding:0 18px;font-weight:700;font-size:15px;cursor:pointer}
-.btn.go{background:var(--ok);color:#fff;flex:1}
-.btn.ghost{background:var(--fill);color:var(--ink2)}
-.done{flex:1;color:var(--ok);font-weight:700;font-size:15px}
-.done small{display:block;color:var(--mute);font-weight:500;font-size:12px}
-
-.nomatch{background:var(--bad-soft);border:1px solid var(--bad);color:var(--bad);border-radius:16px;padding:18px;margin:12px 0;text-align:center}
-.nomatch b{display:block;font-size:20px;margin-bottom:4px}
-.empty{color:var(--mute);text-align:center;padding:30px 0;font-size:14px}
+.eyebrow{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.label{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 
 /* pin */
-.pin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--hero);color:var(--hero-ink)}
-.pinbox{width:100%;max-width:340px;text-align:center}
-.pinbox h1{font-size:22px;letter-spacing:.08em;margin-bottom:4px}
-.pinbox p{color:#c3c6ce;font-size:14px;margin-bottom:22px}
-.pinbox input{width:100%;font-size:26px;letter-spacing:.4em;text-align:center;padding:14px;border-radius:14px;border:1.5px solid rgba(228,212,172,.3);background:#14151a;color:#f2eee5;outline:none;margin-bottom:10px}
-.pinbox input.who{font-size:16px;letter-spacing:0}
-.pinbox button{width:100%;height:50px;border:none;border-radius:14px;background:linear-gradient(160deg,#ecdcb6,#e4d4ac);color:#14151a;font-weight:800;font-size:16px;cursor:pointer}
-.pinbox .err{color:#ff7a6b;font-size:14px;min-height:20px;margin-top:10px}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw}
+.pin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 24px}
+.pinbox{width:100%;max-width:340px}
+.pinbox h1{font-family:var(--sans);font-weight:700;font-size:56px;line-height:.92;letter-spacing:-.03em;text-transform:uppercase;margin:14px 0 6px}
+.pinbox .sub{font-style:italic;color:var(--gold);font-size:20px;margin-bottom:36px}
+.field{display:block;margin-bottom:18px}
+.field .label{color:var(--ink2);display:block;margin-bottom:6px}
+.field input{width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;padding:8px 0;font-family:var(--serif);font-size:22px;outline:none;border-radius:0}
+.field input:focus{border-bottom-color:var(--ink)}
+#pinIn{letter-spacing:.35em}
+.cta{width:100%;height:52px;border:none;border-radius:2px;background:var(--btn);color:var(--on-btn);font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-top:10px}
+.err{color:var(--bad);font-size:15px;min-height:22px;margin-top:12px;font-style:italic}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 20px 0}
+.bar{display:flex;align-items:center;gap:14px;max-width:620px;margin:0 auto;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mark{font-family:var(--sans);font-weight:700;font-size:20px;letter-spacing:-.01em;line-height:1}
+.mark .eyebrow{font-size:10px;margin-left:8px;letter-spacing:.28em}
+.sp{flex:1}
+.count{font-family:var(--sans);font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.dot.on{background:var(--ok)}.dot.off{background:var(--bad)}.dot.busy{background:var(--gold)}
+.ib{border:none;background:none;width:32px;height:32px;display:grid;place-items:center;color:var(--ink2);border-radius:2px}
+.ib svg{width:18px;height:18px}
+.ib:active{background:var(--line2)}
+
+main{max-width:620px;margin:0 auto;padding:0 20px 60px}
+.search{position:sticky;top:calc(59px + env(safe-area-inset-top));z-index:4;background:var(--bg);padding:16px 0 4px}
+.sbox{position:relative}
+.search input{width:100%;font-family:var(--sans);font-weight:500;font-size:22px;padding:16px 48px 14px 18px;border:1px solid var(--line);border-radius:2px;background:var(--paper);outline:none;-webkit-appearance:none}
+.search input::placeholder{color:var(--mute);font-weight:400}
+.search input:focus{border-color:var(--ink)}
+.search input::-webkit-search-cancel-button{display:none}
+.clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:none;width:36px;height:36px;color:var(--mute);font-size:18px}
+.tabs{display:flex;gap:22px;margin:14px 0 0;overflow-x:auto;scrollbar-width:none}
+.tab{border:none;background:none;padding:6px 0 8px;color:var(--mute);border-bottom:1.5px solid transparent;white-space:nowrap}
+.tab.on{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* rows */
+.g{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.g.in .name{color:var(--ink2)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.t{font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px 4px;border-radius:2px;line-height:1}
+.t.vip{background:var(--champ);color:var(--on-champ)}
+.t.q{box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)}
+.t.bad{color:var(--bad);box-shadow:inset 0 0 0 1px currentColor}
+.t.warn{color:var(--warn);box-shadow:inset 0 0 0 1px currentColor}
+.name{font-family:var(--sans);font-weight:700;font-size:24px;line-height:1.08;letter-spacing:-.01em}
+.cat{color:var(--ink2);font-size:15px;margin-top:4px}
+.det{color:var(--ink2);font-size:14px;line-height:1.5;margin-top:8px}
+.det i{color:var(--mute)}
+.act{display:flex;align-items:center;gap:10px;margin-top:14px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:2px;height:46px}
+.step button{border:none;background:none;width:42px;height:100%;font-size:20px;color:var(--ink2)}
+.step span{min-width:30px;text-align:center;font-family:var(--sans);font-weight:600;font-size:18px}
+.go{flex:1;height:46px;border:none;border-radius:2px;background:var(--btn);color:var(--on-btn);font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.go:disabled{opacity:.5}
+.done{flex:1;display:flex;align-items:center;gap:10px;color:var(--ok);font-family:var(--sans);font-weight:600;font-size:15px}
+.done .ck{width:28px;height:28px;border-radius:50%;background:var(--ok);color:var(--bg);display:grid;place-items:center;font-size:15px;flex:none}
+.done small{display:block;font-family:var(--serif);font-weight:400;font-size:13px;color:var(--mute);margin-top:1px}
+.undo{border:none;background:none;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:10px 4px}
+
+.nomatch{margin:28px 0;padding:22px 0 0;border-top:2px solid var(--bad)}
+.nomatch .label{color:var(--bad)}
+.nomatch h2{font-family:var(--sans);font-weight:700;font-size:30px;text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin:8px 0 10px}
+.nomatch p{color:var(--ink2);font-size:16px;line-height:1.5}
+.empty{color:var(--mute);text-align:center;padding:40px 0;font-style:italic}
+.key{color:var(--mute);font-size:13px;line-height:1.6;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:2px;font-family:var(--sans);font-size:14px;z-index:20;max-width:90vw}
 </style>
 </head>
 <body>
 
 <div id="pinView" class="pin">
   <form class="pinbox" id="pinForm" autocomplete="off">
-    <h1>SNNC · VIP DOOR</h1>
-    <p>Enter the door PIN</p>
-    <input id="pinIn" type="password" inputmode="numeric" maxlength="12" placeholder="••••••" required>
-    <input id="whoIn" class="who" type="text" maxlength="30" placeholder="Your name (optional)">
-    <button type="submit">Open list</button>
+    <div class="eyebrow">Students’ Nobel NightCap</div>
+    <h1>VIP<br>Door</h1>
+    <div class="sub">10 December 2026</div>
+    <label class="field"><span class="label">Door PIN</span><input id="pinIn" type="password" inputmode="numeric" maxlength="12" required></label>
+    <label class="field"><span class="label">Your name <span style="text-transform:none;letter-spacing:0;font-family:var(--serif);font-weight:400;font-style:italic">(optional)</span></span><input id="whoIn" type="text" maxlength="30"></label>
+    <button class="cta" type="submit">Open the list</button>
     <div class="err" id="pinErr"></div>
   </form>
 </div>
 
 <div id="appView" class="hidden">
-  <header class="top"><div class="row">
-    <div class="logo">SNNC<span>VIP door</span></div>
-    <div class="spacer"></div>
-    <div class="stat"><span class="dot" id="dot"></span><span id="count">–</span></div>
-    <button class="iconbtn" id="lock">Lock</button>
+  <header class="top"><div class="bar">
+    <div class="mark">SNNC<span class="eyebrow">VIP</span></div>
+    <div class="sp"></div>
+    <div class="count"><span class="dot" id="dot"></span><span id="count">–</span></div>
+    <button class="ib" id="theme" aria-label="Toggle dark mode"></button>
+    <button class="ib" id="lock" aria-label="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
   </div></header>
   <main>
-    <div class="search" style="position:sticky">
-      <div style="position:relative">
-        <input id="q" type="search" placeholder="Search guest name…" autocomplete="off" autocapitalize="words" spellcheck="false">
+    <div class="search">
+      <div class="sbox">
+        <input id="q" type="search" placeholder="Guest name" autocomplete="off" autocapitalize="words" spellcheck="false">
         <button class="clear hidden" id="clear" aria-label="Clear">✕</button>
       </div>
-      <div class="tabs" id="tabs">
+      <div class="tabs label" id="tabs">
         <button class="tab on" data-f="all">All</button>
-        <button class="tab" data-f="todo">Not checked in</button>
+        <button class="tab" data-f="todo">Not in</button>
         <button class="tab" data-f="in">Checked in</button>
         <button class="tab" data-f="lounge">Lounge</button>
       </div>
     </div>
-    <div class="legend"><b style="color:var(--gold2)">VIP + LOUNGE</b> = full VIP (lounge access) · <b style="color:var(--gold2)">VIP QUEUE</b> = VIP entrance only, no lounge. Not on the list → regular queue.</div>
     <div id="list"></div>
+    <p class="key"><b>VIP · Lounge</b> — full VIP, lounge access. <b>VIP queue</b> — VIP entrance only, no lounge. Not on the list — regular queue.</p>
   </main>
 </div>
 <div id="toast" class="toast hidden"></div>
@@ -201,29 +218,28 @@ function match(r, toks){
 function card(r){
   const inn = !!r.checkedAt;
   const n = partySel[r.row] ?? defaultParty(r);
-  const badges = [];
-  badges.push(r.lounge ? '<span class="b vip">VIP + Lounge</span>' : '<span class="b queue">VIP queue · no lounge</span>');
-  if(String(r.bought).toLowerCase().startsWith('n')) badges.push('<span class="b bad">No ticket in Tickster</span>');
-  if(!r.queue && !r.lounge) badges.push('<span class="b warn">Access not confirmed</span>');
-  if(inn) badges.push('<span class="b ok">Checked in</span>');
-  const meta = [];
-  if(r.party && !/^[–-]$/.test(r.party.trim()) && r.party.trim()!=='1') meta.push(['Party', r.party]);
-  if(r.escort) meta.push(['Escort', r.escort]);
-  if(r.ticket) meta.push(['Ticket', r.ticket]);
-  if(r.notes) meta.push(['Notes', r.notes]);
+  const tags = [];
+  tags.push(r.lounge ? '<span class="t vip">VIP · Lounge</span>' : '<span class="t q">VIP queue · no lounge</span>');
+  if(String(r.bought).toLowerCase().startsWith('n')) tags.push('<span class="t bad">No ticket</span>');
+  if(!r.queue && !r.lounge) tags.push('<span class="t warn">Access not confirmed</span>');
+  const det = [];
+  if(r.party && !/^[–-]$/.test(r.party.trim()) && r.party.trim()!=='1') det.push(`<i>With</i> ${esc(r.party)}`);
+  if(r.escort) det.push(`<i>Escort</i> ${esc(r.escort)}`);
+  if(r.notes) det.push(`<i>Note</i> ${esc(r.notes)}`);
+  const ppl = k => `${k} ${Number(k)===1?'person':'people'}`;
   const act = inn
-    ? `<div class="done">✓ Checked in ${esc(r.checkedAt)}<small>${esc(r.partyIn||1)} ${Number(r.partyIn)===1?'person':'people'}${r.by?' · by '+esc(r.by):''}</small></div><button class="btn ghost" data-undo="${r.row}">Undo</button>`
-    : `<div class="step"><button data-dec="${r.row}" aria-label="fewer">−</button><span>${n} ${n===1?'person':'people'}</span><button data-inc="${r.row}" aria-label="more">+</button></div><button class="btn go" data-in="${r.row}">Check in</button>`;
-  return `<div class="card${inn?' in':''}">
-    <div class="name">${esc(r.name)}</div><div class="cat">${esc(r.category)}</div>
-    <div class="badges">${badges.join('')}</div>
-    <dl class="meta">${meta.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-    <div class="actions">${act}</div></div>`;
+    ? `<div class="done"><span class="ck">✓</span><div>Checked in ${esc(r.checkedAt)}<small>${ppl(r.partyIn||1)}${r.by?' · by '+esc(r.by):''}</small></div></div><button class="undo" data-undo="${r.row}">Undo</button>`
+    : `<div class="step"><button data-dec="${r.row}" aria-label="Fewer">−</button><span aria-label="${ppl(n)}">${n}</span><button data-inc="${r.row}" aria-label="More">+</button></div><button class="go" data-in="${r.row}">Check in ${n>1?n+' people':''}</button>`;
+  return `<div class="g${inn?' in':''}">
+    <div class="tags">${tags.join('')}</div>
+    <div class="name">${esc(r.name)}</div>${r.category?`<div class="cat">${esc(r.category)}</div>`:''}
+    ${det.length?`<div class="det">${det.join('<br>')}</div>`:''}
+    <div class="act">${act}</div></div>`;
 }
 function render(){
   const total = ROWS.length, ins = ROWS.filter(r=>r.checkedAt);
   const ppl = ins.reduce((a,r)=>a+(Number(r.partyIn)||1),0);
-  $('#count').textContent = `${ins.length}/${total} in · ${ppl} people${LIVE?'':' · offline'}`;
+  $('#count').textContent = `${ins.length}/${total} in · ${ppl} ppl`; $('#count').title = LIVE?'Live':'Offline – this phone only';
   const q = $('#q').value; $('#clear').classList.toggle('hidden', !q);
   const toks = norm(q).split(' ').filter(Boolean);
   let list = ROWS.map(r=>[r, match(r,toks)]).filter(([,m])=>m>0);
@@ -233,9 +249,9 @@ function render(){
   list.sort((a,b)=> b[1]-a[1] || (b[0].lounge-a[0].lounge) || a[0].name.localeCompare(b[0].name));
   let html = '';
   if(toks.length && !list.length && norm(q).length>=2){
-    html = `<div class="nomatch"><b>Not on the VIP list</b>No match for “${esc(q)}”. Check the spelling, try the last name only — otherwise regular queue.</div>`;
+    html = `<div class="nomatch"><div class="label">No match for “${esc(q)}”</div><h2>Not on the VIP list</h2><p>Check the spelling or try the last name only. Otherwise: regular queue.</p></div>`;
   } else if(!list.length){
-    html = '<div class="empty">Nobody here yet.</div>';
+    html = '<div class="empty">Nobody here.</div>';
   } else {
     html = list.map(([r])=>card(r)).join('');
   }
@@ -269,6 +285,13 @@ $('#list').addEventListener('click', async e=>{
 $('#q').addEventListener('input', render);
 $('#clear').addEventListener('click', ()=>{ $('#q').value=''; render(); $('#q').focus(); });
 $('#tabs').addEventListener('click', e=>{ const b=e.target.closest('.tab'); if(!b) return; FILTER=b.dataset.f; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b)); render(); });
+
+/* ===== theme (light by default) ===== */
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function setTheme(d){ const h=document.documentElement; if(d) h.dataset.theme='dark'; else delete h.dataset.theme; $('#theme').innerHTML=d?SUN:MOON; $('#tc').content=d?'#07080b':'#f2eee5'; ls.set('vip_theme', d?'dark':'light'); }
+setTheme(document.documentElement.dataset.theme==='dark');
+$('#theme').addEventListener('click', ()=>setTheme(document.documentElement.dataset.theme!=='dark'));
 $('#lock').addEventListener('click', ()=>{ ls.del('vip_pin'); location.reload(); });
 
 /* ===== start ===== */
