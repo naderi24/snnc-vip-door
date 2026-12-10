@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07080b">
+<title>SNNC VIP Door</title>
+<style>
+:root{
+  --bg:#f2eee5;--surface:#fff;--surface2:#f7f4ec;--fill:rgba(87,85,76,.12);--fill2:rgba(87,85,76,.07);
+  --ink:#14151a;--ink2:#4a4942;--mute:#8b8a82;--line:rgba(87,85,76,.2);--line2:rgba(87,85,76,.1);
+  --gold:#a8823c;--gold2:#8c6a28;--gold-soft:rgba(168,130,60,.13);--on-gold:#fff;
+  --ok:#2a7d4f;--ok-soft:rgba(42,125,79,.13);--bad:#c0392b;--bad-soft:rgba(192,57,43,.12);--warn:#a85f00;--warn-soft:rgba(168,95,0,.13);
+  --hero:#07080b;--hero-ink:#f2eee5;
+  --shadow:0 1px 2px rgba(0,0,0,.03),0 10px 30px -16px rgba(40,30,10,.25);
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
+  --m:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#07080b;--surface:#14151a;--surface2:#1b1c22;--fill:rgba(195,198,206,.14);--fill2:rgba(195,198,206,.08);
+  --ink:#f2eee5;--ink2:#c3c6ce;--mute:#8b90a0;--line:rgba(228,212,172,.16);--line2:rgba(228,212,172,.08);
+  --gold:#e4d4ac;--gold2:#e4d4ac;--gold-soft:rgba(228,212,172,.14);--on-gold:#14151a;
+  --ok:#5fcf8f;--ok-soft:rgba(95,207,143,.14);--bad:#ff7a6b;--bad-soft:rgba(255,122,107,.14);--warn:#f0b35a;--warn-soft:rgba(240,179,90,.14);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -16px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--hero-ink);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.top .row{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+.logo{font-weight:800;letter-spacing:.08em;font-size:15px}
+.logo span{color:#e4d4ac;font-weight:600;letter-spacing:.14em;font-size:11px;margin-left:8px;text-transform:uppercase}
+.spacer{flex:1}
+.stat{font-size:12px;color:#c3c6ce;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#8b90a0}
+.dot.on{background:#5fcf8f}.dot.off{background:#ff7a6b}.dot.busy{background:#e4d4ac}
+.iconbtn{background:none;border:1px solid rgba(228,212,172,.25);color:#e4d4ac;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+
+main{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+.search{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:4;background:var(--bg);padding:10px 0 8px}
+.search input{width:100%;font-size:20px;padding:14px 46px 14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--shadow);outline:none}
+.search input:focus{border-color:var(--gold)}
+.search .clear{position:absolute;right:10px;top:50%;transform:translateY(-35%);border:none;background:var(--fill);width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--ink2)}
+.tabs{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink2)}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{font-size:12px;color:var(--mute);margin:6px 2px 10px;line-height:1.5}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line2);border-radius:16px;padding:14px 14px 12px;margin:10px 0;box-shadow:var(--shadow)}
+.card.in{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset,var(--shadow)}
+.name{font-size:19px;font-weight:700;line-height:1.25}
+.cat{font-size:13px;color:var(--ink2);margin-top:2px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.b{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 10px;line-height:1}
+.b.vip{background:var(--gold);color:var(--on-gold)}
+.b.queue{border:1.5px solid var(--gold);color:var(--gold2);padding:4px 9px}
+.b.ok{background:var(--ok-soft);color:var(--ok)}
+.b.bad{background:var(--bad-soft);color:var(--bad)}
+.b.warn{background:var(--warn-soft);color:var(--warn)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;color:var(--ink2);margin-top:4px}
+.meta dt{color:var(--mute)}
+.meta dd{word-break:break-word}
+.actions{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.step button{border:none;background:var(--fill2);width:40px;height:44px;font-size:20px;cursor:pointer}
+.step span{min-width:64px;text-align:center;font-size:14px}
+.btn{border:none;border-radius:12px;height:44px;padding:0 18px;font-weight:700;font-size:15px;cursor:pointer}
+.btn.go{background:var(--ok);color:#fff;flex:1}
+.btn.ghost{background:var(--fill);color:var(--ink2)}
+.done{flex:1;color:var(--ok);font-weight:700;font-size:15px}
+.done small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+
+.nomatch{background:var(--bad-soft);border:1px solid var(--bad);color:var(--bad);border-radius:16px;padding:18px;margin:12px 0;text-align:center}
+.nomatch b{display:block;font-size:20px;margin-bottom:4px}
+.empty{color:var(--mute);text-align:center;padding:30px 0;font-size:14px}
+
+/* pin */
+.pin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--hero);color:var(--hero-ink)}
+.pinbox{width:100%;max-width:340px;text-align:center}
+.pinbox h1{font-size:22px;letter-spacing:.08em;margin-bottom:4px}
+.pinbox p{color:#c3c6ce;font-size:14px;margin-bottom:22px}
+.pinbox input{width:100%;font-size:26px;letter-spacing:.4em;text-align:center;padding:14px;border-radius:14px;border:1.5px solid rgba(228,212,172,.3);background:#14151a;color:#f2eee5;outline:none;margin-bottom:10px}
+.pinbox input.who{font-size:16px;letter-spacing:0}
+.pinbox button{width:100%;height:50px;border:none;border-radius:14px;background:linear-gradient(160deg,#ecdcb6,#e4d4ac);color:#14151a;font-weight:800;font-size:16px;cursor:pointer}
+.pinbox .err{color:#ff7a6b;font-size:14px;min-height:20px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw}
+</style>
+</head>
+<body>
+
+<div id="pinView" class="pin">
+  <form class="pinbox" id="pinForm" autocomplete="off">
+    <h1>SNNC · VIP DOOR</h1>
+    <p>Enter the door PIN</p>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="12" placeholder="••••••" required>
+    <input id="whoIn" class="who" type="text" maxlength="30" placeholder="Your name (optional)">
+    <button type="submit">Open list</button>
+    <div class="err" id="pinErr"></div>
+  </form>
+</div>
+
+<div id="appView" class="hidden">
+  <header class="top"><div class="row">
+    <div class="logo">SNNC<span>VIP door</span></div>
+    <div class="spacer"></div>
+    <div class="stat"><span class="dot" id="dot"></span><span id="count">–</span></div>
+    <button class="iconbtn" id="lock">Lock</button>
+  </div></header>
+  <main>
+    <div class="search" style="position:sticky">
+      <div style="position:relative">
+        <input id="q" type="search" placeholder="Search guest name…" autocomplete="off" autocapitalize="words" spellcheck="false">
+        <button class="clear hidden" id="clear" aria-label="Clear">✕</button>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-f="all">All</button>
+        <button class="tab" data-f="todo">Not checked in</button>
+        <button class="tab" data-f="in">Checked in</button>
+        <button class="tab" data-f="lounge">Lounge</button>
+      </div>
+    </div>
+    <div class="legend"><b style="color:var(--gold2)">VIP + LOUNGE</b> = full VIP (lounge access) · <b style="color:var(--gold2)">VIP QUEUE</b> = VIP entrance only, no lounge. Not on the list → regular queue.</div>
+    <div id="list"></div>
+  </main>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* ===== config ===== */
+const API_URL = '';               // Apps Script /exec URL – filled in after deployment
+const POLL_MS = 15000;
+
+/* ===== state ===== */
+let PIN = '', WHO = '', ROWS = [], FILTER = 'all', LIVE = false;
+const partySel = {};             // row -> chosen party count
+const $ = s => document.querySelector(s);
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+const norm = s => (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('#toast'); e.textContent=t; e.classList.remove('hidden'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.add('hidden'),2600)}
+function dot(s){$('#dot').className='dot '+s}
+
+/* ===== snapshot (encrypted, used when the live sheet is not reachable) ===== */
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function openSnapshot(pin){
+  const r = await fetch('snapshot.enc.json', {cache:'no-store'}); const j = await r.json();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(j.salt), iterations:j.it, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  let pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(j.iv)}, key, b64(j.ct));
+  if(j.gz) pt = await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+/* ===== live sheet ===== */
+async function fetchLive(){
+  if(!API_URL) return false;
+  dot('busy');
+  try{
+    const r = await fetch(API_URL + '?pin=' + encodeURIComponent(PIN) + '&t=' + Date.now());
+    const j = await r.json();
+    if(!j.ok){ dot('off'); if(j.error==='pin'){ toast('Wrong PIN for the live list'); } return false; }
+    ROWS = j.rows; LIVE = true; dot('on'); ls.set('vip_cache', JSON.stringify(ROWS)); render(); return true;
+  }catch(e){ dot('off'); return false; }
+}
+async function post(body){
+  const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(Object.assign({pin:PIN, by:WHO}, body))});
+  return r.json();
+}
+
+/* ===== local fallback for check-ins (only used without API) ===== */
+function localIns(){ try{return JSON.parse(ls.get('vip_local_ins')||'{}')}catch(e){return {}} }
+function applyLocal(){ if(LIVE) return; const L=localIns(); ROWS.forEach(r=>{ const x=L[r.row]; if(x){r.checkedAt=x.t; r.partyIn=x.n} }); }
+
+/* ===== party size guess ===== */
+function defaultParty(r){
+  if(r.partyIn) return Number(r.partyIn)||1;
+  const p = (r.party||'').trim();
+  const isGroup = /group|embassy/i.test(r.name);
+  const names = p.split(',').map(s=>s.trim()).filter(s=>/[a-z]/i.test(s) && !/^with /i.test(s) && !/not known|per tickster/i.test(s));
+  let n = names.length;
+  if(/partner\s*\+\s*attach/i.test(p)) n = 2;
+  if(/^1$/.test(p)) n = 1;
+  return isGroup ? Math.max(n,1) : 1 + n;
+}
+
+/* ===== render ===== */
+function match(r, toks){
+  if(!toks.length) return 2;
+  const n = norm(r.name).split(' '), p = norm(r.party).split(' ');
+  if(toks.every(t => n.some(w => w.startsWith(t)))) return 2;
+  if(toks.every(t => p.some(w => w.startsWith(t)) || n.some(w=>w.startsWith(t)))) return 1;
+  return 0;
+}
+function card(r){
+  const inn = !!r.checkedAt;
+  const n = partySel[r.row] ?? defaultParty(r);
+  const badges = [];
+  badges.push(r.lounge ? '<span class="b vip">VIP + Lounge</span>' : '<span class="b queue">VIP queue · no lounge</span>');
+  if(String(r.bought).toLowerCase().startsWith('n')) badges.push('<span class="b bad">No ticket in Tickster</span>');
+  if(!r.queue && !r.lounge) badges.push('<span class="b warn">Access not confirmed</span>');
+  if(inn) badges.push('<span class="b ok">Checked in</span>');
+  const meta = [];
+  if(r.party && !/^[–-]$/.test(r.party.trim()) && r.party.trim()!=='1') meta.push(['Party', r.party]);
+  if(r.escort) meta.push(['Escort', r.escort]);
+  if(r.ticket) meta.push(['Ticket', r.ticket]);
+  if(r.notes) meta.push(['Notes', r.notes]);
+  const act = inn
+    ? `<div class="done">✓ Checked in ${esc(r.checkedAt)}<small>${esc(r.partyIn||1)} ${Number(r.partyIn)===1?'person':'people'}${r.by?' · by '+esc(r.by):''}</small></div><button class="btn ghost" data-undo="${r.row}">Undo</button>`
+    : `<div class="step"><button data-dec="${r.row}" aria-label="fewer">−</button><span>${n} ${n===1?'person':'people'}</span><button data-inc="${r.row}" aria-label="more">+</button></div><button class="btn go" data-in="${r.row}">Check in</button>`;
+  return `<div class="card${inn?' in':''}">
+    <div class="name">${esc(r.name)}</div><div class="cat">${esc(r.category)}</div>
+    <div class="badges">${badges.join('')}</div>
+    <dl class="meta">${meta.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <div class="actions">${act}</div></div>`;
+}
+function render(){
+  const total = ROWS.length, ins = ROWS.filter(r=>r.checkedAt);
+  const ppl = ins.reduce((a,r)=>a+(Number(r.partyIn)||1),0);
+  $('#count').textContent = `${ins.length}/${total} in · ${ppl} people${LIVE?'':' · offline'}`;
+  const q = $('#q').value; $('#clear').classList.toggle('hidden', !q);
+  const toks = norm(q).split(' ').filter(Boolean);
+  let list = ROWS.map(r=>[r, match(r,toks)]).filter(([,m])=>m>0);
+  if(FILTER==='in') list = list.filter(([r])=>r.checkedAt);
+  if(FILTER==='todo') list = list.filter(([r])=>!r.checkedAt);
+  if(FILTER==='lounge') list = list.filter(([r])=>r.lounge);
+  list.sort((a,b)=> b[1]-a[1] || (b[0].lounge-a[0].lounge) || a[0].name.localeCompare(b[0].name));
+  let html = '';
+  if(toks.length && !list.length && norm(q).length>=2){
+    html = `<div class="nomatch"><b>Not on the VIP list</b>No match for “${esc(q)}”. Check the spelling, try the last name only — otherwise regular queue.</div>`;
+  } else if(!list.length){
+    html = '<div class="empty">Nobody here yet.</div>';
+  } else {
+    html = list.map(([r])=>card(r)).join('');
+  }
+  $('#list').innerHTML = html;
+}
+
+/* ===== actions ===== */
+$('#list').addEventListener('click', async e=>{
+  const t = e.target.closest('button'); if(!t) return;
+  const row = Number(t.dataset.in||t.dataset.undo||t.dataset.inc||t.dataset.dec);
+  const r = ROWS.find(x=>x.row===row); if(!r) return;
+  if(t.dataset.inc){ partySel[row]=(partySel[row]??defaultParty(r))+1; return render(); }
+  if(t.dataset.dec){ partySel[row]=Math.max(1,(partySel[row]??defaultParty(r))-1); return render(); }
+  const undo = !!t.dataset.undo;
+  if(undo && !confirm(`Undo check-in for ${r.name}?`)) return;
+  const n = partySel[row] ?? defaultParty(r);
+  t.disabled = true;
+  if(LIVE){
+    try{
+      const j = await post({action: undo?'undo':'in', row, name:r.name, partyIn:n});
+      if(!j.ok){ toast(j.error==='moved'?'The sheet changed – list refreshed, try again':'Could not save: '+j.error); if(j.rows){ROWS=j.rows; render();} return; }
+      ROWS = j.rows; render(); toast(undo?'Check-in undone':`${r.name} checked in (${n})`);
+    }catch(err){ toast('No connection – try again'); t.disabled=false; dot('off'); }
+  } else {
+    const L = localIns();
+    if(undo){ delete L[row]; r.checkedAt=''; r.partyIn=''; }
+    else { const tm=new Date().toTimeString().slice(0,5); L[row]={t:tm,n}; r.checkedAt=tm; r.partyIn=n; }
+    ls.set('vip_local_ins', JSON.stringify(L)); render(); toast(undo?'Check-in undone (this phone only)':`${r.name} checked in (this phone only)`);
+  }
+});
+$('#q').addEventListener('input', render);
+$('#clear').addEventListener('click', ()=>{ $('#q').value=''; render(); $('#q').focus(); });
+$('#tabs').addEventListener('click', e=>{ const b=e.target.closest('.tab'); if(!b) return; FILTER=b.dataset.f; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b)); render(); });
+$('#lock').addEventListener('click', ()=>{ ls.del('vip_pin'); location.reload(); });
+
+/* ===== start ===== */
+async function unlock(pin, who){
+  PIN = pin; WHO = who||'';
+  let ok = false;
+  try{ const s = await openSnapshot(pin); ROWS = s.rows; ok = true; }catch(e){}
+  if(API_URL){
+    const live = await fetchLive();
+    if(live) ok = true;
+    else if(!ok){ try{ ROWS = JSON.parse(ls.get('vip_cache')||'[]'); ok = ROWS.length>0 && ls.get('vip_pin')===pin; }catch(e){} }
+  }
+  if(!ok) return false;
+  applyLocal();
+  ls.set('vip_pin', pin); ls.set('vip_who', WHO);
+  $('#pinView').classList.add('hidden'); $('#appView').classList.remove('hidden');
+  if(!LIVE) dot(API_URL?'off':''); render(); $('#q').focus();
+  if(API_URL) setInterval(()=>{ if(!document.hidden) fetchLive(); }, POLL_MS);
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && API_URL) fetchLive(); });
+  return true;
+}
+$('#pinForm').addEventListener('submit', async e=>{
+  e.preventDefault(); $('#pinErr').textContent='Checking…';
+  const ok = await unlock($('#pinIn').value.trim(), $('#whoIn').value.trim());
+  if(!ok){ $('#pinErr').textContent='Wrong PIN'; $('#pinIn').select(); }
+});
+(async()=>{ const p=ls.get('vip_pin'); if(p){ $('#whoIn').value=ls.get('vip_who')||''; if(!(await unlock(p, ls.get('vip_who')))) ls.del('vip_pin'); } else $('#pinIn').focus(); })();
+</script>
+</body>
+</html>
