@@ -115,7 +115,7 @@ main{max-width:620px;margin:0 auto;padding:0 20px 60px}
     <h1>VIP<br>Door</h1>
     <div class="sub">10 December 2026</div>
     <label class="field"><span class="label">Door PIN</span><input id="pinIn" type="password" inputmode="numeric" maxlength="12" required></label>
-    <label class="field"><span class="label">Your name <span style="text-transform:none;letter-spacing:0;font-family:var(--serif);font-weight:400;font-style:italic">(optional)</span></span><input id="whoIn" type="text" maxlength="30"></label>
+    <label class="field"><span class="label">Your name</span><input id="whoIn" type="text" maxlength="30" required autocapitalize="words"></label>
     <button class="cta" type="submit">Open the list</button>
     <div class="err" id="pinErr"></div>
   </form>
@@ -197,14 +197,8 @@ function applyLocal(){ if(LIVE) return; const L=localIns(); ROWS.forEach(r=>{ co
 
 /* ===== party size guess ===== */
 function defaultParty(r){
-  if(r.partyIn) return Number(r.partyIn)||1;
-  const p = (r.party||'').trim();
-  const isGroup = /group|embassy/i.test(r.name);
-  const names = p.split(',').map(s=>s.trim()).filter(s=>/[a-z]/i.test(s) && !/^with /i.test(s) && !/not known|per tickster/i.test(s));
-  let n = names.length;
-  if(/partner\s*\+\s*attach/i.test(p)) n = 2;
-  if(/^1$/.test(p)) n = 1;
-  return isGroup ? Math.max(n,1) : 1 + n;
+  // start with the guest alone; staff tap + if their company is with them
+  return Number(r.partyIn) || 1;
 }
 
 /* ===== render ===== */
@@ -315,11 +309,13 @@ async function unlock(pin, who){
   return true;
 }
 $('#pinForm').addEventListener('submit', async e=>{
-  e.preventDefault(); $('#pinErr').textContent='Checking…';
+  e.preventDefault();
+  if(!$('#whoIn').value.trim()){ $('#pinErr').textContent='Enter your name'; $('#whoIn').focus(); return; }
+  $('#pinErr').textContent='Checking…';
   const ok = await unlock($('#pinIn').value.trim(), $('#whoIn').value.trim());
   if(!ok){ $('#pinErr').textContent='Wrong PIN'; $('#pinIn').select(); }
 });
-(async()=>{ const p=ls.get('vip_pin'); if(p){ $('#whoIn').value=ls.get('vip_who')||''; if(!(await unlock(p, ls.get('vip_who')))) ls.del('vip_pin'); } else $('#pinIn').focus(); })();
+(async()=>{ const p=ls.get('vip_pin'); if(p && (ls.get('vip_who')||'').trim()){ $('#whoIn').value=ls.get('vip_who')||''; if(!(await unlock(p, ls.get('vip_who')))) ls.del('vip_pin'); } else $('#pinIn').focus(); })();
 </script>
 </body>
 </html>
