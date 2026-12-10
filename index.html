@@ -213,9 +213,8 @@ function card(r){
   const inn = !!r.checkedAt;
   const n = partySel[r.row] ?? defaultParty(r);
   const tags = [];
-  tags.push(r.lounge ? '<span class="t vip">VIP · Lounge</span>' : '<span class="t q">VIP queue · no lounge</span>');
+  tags.push(r.lounge ? '<span class="t vip">VIP · Lounge</span>' : '<span class="t q">VIP queue · no lounge</span>');  // only rows with queue or lounge are shown
   if(String(r.bought).toLowerCase().startsWith('n')) tags.push('<span class="t bad">No ticket</span>');
-  if(!r.queue && !r.lounge) tags.push('<span class="t warn">Access not confirmed</span>');
   const det = [];
   if(r.party && !/^[–-]$/.test(r.party.trim()) && r.party.trim()!=='1') det.push(`<i>With</i> ${esc(r.party)}`);
   if(r.escort) det.push(`<i>Escort</i> ${esc(r.escort)}`);
@@ -230,13 +229,15 @@ function card(r){
     ${det.length?`<div class="det">${det.join('<br>')}</div>`:''}
     <div class="act">${act}</div></div>`;
 }
+const hasAccess = r => !!(r.queue || r.lounge);   // neither ticked in the sheet = not on the VIP list
 function render(){
-  const total = ROWS.length, ins = ROWS.filter(r=>r.checkedAt);
+  const VIS = ROWS.filter(hasAccess);
+  const total = VIS.length, ins = VIS.filter(r=>r.checkedAt);
   const ppl = ins.reduce((a,r)=>a+(Number(r.partyIn)||1),0);
   $('#count').textContent = `${ins.length}/${total} in · ${ppl} ppl`; $('#count').title = LIVE?'Live':'Offline – this phone only';
   const q = $('#q').value; $('#clear').classList.toggle('hidden', !q);
   const toks = norm(q).split(' ').filter(Boolean);
-  let list = ROWS.map(r=>[r, match(r,toks)]).filter(([,m])=>m>0);
+  let list = VIS.map(r=>[r, match(r,toks)]).filter(([,m])=>m>0);
   if(FILTER==='in') list = list.filter(([r])=>r.checkedAt);
   if(FILTER==='todo') list = list.filter(([r])=>!r.checkedAt);
   if(FILTER==='lounge') list = list.filter(([r])=>r.lounge);
